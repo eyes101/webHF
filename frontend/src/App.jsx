@@ -4,6 +4,7 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-route
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
 import Layout from './components/Layout';
+import TournamentPopup from './components/TournamentPopup';
 import HomePage from './pages/HomePage';
 import ShopPage from './pages/ShopPage';
 import BestSellersPage from './pages/BestSellersPage';
@@ -97,6 +98,7 @@ export default function App() {
     <BrowserRouter>
       <AuthProvider>
         <CartProvider>
+          <TournamentPopup />
           <AppRoutes />
         </CartProvider>
       </AuthProvider>
