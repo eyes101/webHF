@@ -1,0 +1,144 @@
+/* components/TournamentPopup.css */
+.tournament-popup-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 11000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(12, 4, 32, 0.72);
+  animation: tournament-popup-fade 180ms ease-out;
+}
+
+.tournament-popup {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  padding: 36px 28px 28px;
+  border-radius: 24px;
+  text-align: center;
+  color: #ffffff;
+  background:
+    radial-gradient(circle at 85% 0%, rgba(255, 0, 128, 0.45), transparent 55%),
+    radial-gradient(circle at 0% 100%, rgba(0, 229, 255, 0.35), transparent 55%),
+    linear-gradient(150deg, #3b0a6d 0%, #5b12a8 55%, #2a0650 100%);
+  box-shadow: 0 24px 60px rgba(10, 0, 40, 0.55);
+  animation: tournament-popup-rise 220ms ease-out;
+}
+
+.tournament-popup-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.tournament-popup-close:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.tournament-popup-kicker {
+  display: inline-block;
+  margin: 0 0 14px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tournament-popup-title {
+  margin: 0 0 10px;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.tournament-popup-tagline {
+  margin: 0 0 16px;
+  font-size: 17px;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.tournament-popup-games {
+  margin: 0 0 26px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffd54d;
+}
+
+.tournament-popup-register {
+  display: block;
+  padding: 16px 20px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff0080, #ff6a00);
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgba(255, 0, 128, 0.45);
+}
+
+.tournament-popup-register:hover {
+  filter: brightness(1.08);
+}
+
+.tournament-popup-register:focus-visible,
+.tournament-popup-close:focus-visible,
+.tournament-popup-not-now:focus-visible {
+  outline: 3px solid #00e5ff;
+  outline-offset: 3px;
+}
+
+.tournament-popup-not-now {
+  margin-top: 16px;
+  padding: 6px 10px;
+  border: none;
+  background: none;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.tournament-popup-not-now:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+@keyframes tournament-popup-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes tournament-popup-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tournament-popup-backdrop,
+  .tournament-popup {
+    animation: none;
+  }
+}
